@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接口测试报告 - 2026-04-12 16:55:10</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0d1117; color:#c9d1d9; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:24px; }
+h1 { color:#58a6ff; margin-bottom:8px; font-size:24px; }
+.ts { color:#8b949e; font-size:13px; margin-bottom:24px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:24px; }
+.stat { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px; text-align:center; }
+.stat .val { font-size:28px; font-weight:700; }
+.stat .lbl { font-size:12px; color:#8b949e; margin-top:4px; }
+.stat.green .val { color:#3fb950; }
+.stat.red .val { color:#f85149; }
+.stat.yellow .val { color:#d29922; }
+.stat.blue .val { color:#58a6ff; }
+.bar { background:#161b22; border-radius:8px; height:32px; margin-bottom:24px; overflow:hidden; display:flex; border:1px solid #30363d; }
+.bar .pass-bar { background:#238636; height:100%; transition:width .5s; }
+.bar .fail-bar { background:#da3633; height:100%; }
+.bar .err-bar { background:#9e6a03; height:100%; }
+table { width:100%; border-collapse:collapse; background:#161b22; border-radius:8px; overflow:hidden; border:1px solid #30363d; }
+th { background:#21262d; padding:10px 12px; text-align:left; font-size:13px; color:#8b949e; border-bottom:1px solid #30363d; }
+td { padding:8px 12px; border-bottom:1px solid #21262d; font-size:13px; }
+tr:hover { background:#1c2128; cursor:pointer; }
+tr.group-row { background:#0d1117; }
+tr.group-row td { font-weight:700; color:#58a6ff; font-size:14px; padding:12px; }
+tr.pass td:first-child { color:#3fb950; }
+tr.fail td:first-child { color:#f85149; }
+tr.error td:first-child { color:#d29922; }
+.mono { font-family:"JetBrains Mono",monospace; }
+.note { color:#f85149; font-size:12px; }
+.hidden { display:none; }
+.detail-box { background:#0d1117; padding:16px; border-radius:6px; margin:4px 0; font-size:12px; }
+.detail-box pre { background:#161b22; padding:8px; border-radius:4px; overflow-x:auto; margin:4px 0 8px; color:#8b949e; font-size:11px; max-height:200px; }
+.detail-box code { color:#79c0ff; }
+h2 { color:#f85149; margin:32px 0 16px; font-size:18px; }
+.fail-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+.fail-card { background:#161b22; border:1px solid #da3633; border-radius:8px; padding:16px; }
+.fail-title { font-weight:700; color:#f85149; margin-bottom:6px; }
+.fail-meta { font-size:12px; color:#8b949e; margin-bottom:6px; }
+.fail-meta code { color:#79c0ff; }
+.fail-reason { font-size:13px; color:#ffa657; margin-bottom:4px; }
+.fail-time { font-size:12px; color:#8b949e; }
+.footer { margin-top:32px; text-align:center; color:#484f58; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>📊 接口测试报告</h1>
+<div class="ts">2026-04-12 16:55:10 | 共 10 个用例 | 并发执行</div>
+
+<div class="stats">
+  <div class="stat green"><div class="val">90.0%</div><div class="lbl">通过率</div></div>
+  <div class="stat green"><div class="val">9</div><div class="lbl">通过</div></div>
+  <div class="stat red"><div class="val">0</div><div class="lbl">失败</div></div>
+  <div class="stat yellow"><div class="val">1</div><div class="lbl">异常</div></div>
+  <div class="stat blue"><div class="val">1407.9ms</div><div class="lbl">平均耗时</div></div>
+  <div class="stat blue"><div class="val">4092.5ms</div><div class="lbl">P95</div></div>
+  <div class="stat blue"><div class="val">4092.5ms</div><div class="lbl">P99</div></div>
+  <div class="stat"><div class="val">301.3~4092.5ms</div><div class="lbl">耗时范围</div></div>
+</div>
+
+<div class="bar">
+  <div class="pass-bar" style="width:90.0%"></div>
+  <div class="fail-bar" style="width:0.0%"></div>
+  <div class="err-bar" style="width:10.0%"></div>
+</div>
+
+<table>
+<thead><tr><th></th><th>用例名</th><th>方法</th><th>期望</th><th>实际</th><th>耗时</th><th>备注</th></tr></thead>
+<tbody>
+<tr class="group-row"><td colspan="7">📁 基础验证 (4)</td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>GET 200 基础</td><td><code>GET</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">311.5ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/get</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:08 GMT",
+  "content-type": "application/json",
+  "content-length": "304",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "args": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-httpx/0.27.0", 
+    "X-Amzn-Trace-Id": "Root=1-69db5dec-64c8310f0b6c87935de9b8f3"
+  }, 
+  "origin": "103.230.68.62", 
+  "url": "https://httpbin.org/get"
+}
+</pre>
+</div></td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>POST JSON</td><td><code>POST</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">1392.0ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/post</code><br>
+  <b>请求 Headers:</b> <pre>{
+  "Content-Type": "application/json"
+}</pre>
+  <b>请求 Body:</b> <pre>{"key": "value", "num": 42}</pre>
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:07 GMT",
+  "content-type": "application/json",
+  "content-length": "507",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "args": {}, 
+  "data": "{\"key\": \"value\", \"num\": 42}", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate", 
+    "Content-Length": "27", 
+    "Content-Type": "application/json", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-httpx/0.27.0", 
+    "X-Amzn-Trace-Id": "Root=1-69db5deb-0e9556d7252ebe677d543e37"
+  }, 
+  "json": {
+    "key": "value", 
+    "num": 42
+  }, 
+  "origin": "103.230.68.62", 
+  "url": "https://httpbin.org/post"
+}
+</pre>
+</div></td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>PUT 请求</td><td><code>PUT</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">379.9ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/put</code><br>
+  <b>请求 Headers:</b> <pre>{
+  "Content-Type": "application/json"
+}</pre>
+  <b>请求 Body:</b> <pre>{"update": true}</pre>
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:08 GMT",
+  "content-type": "application/json",
+  "content-length": "475",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "args": {}, 
+  "data": "{\"update\": true}", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate", 
+    "Content-Length": "16", 
+    "Content-Type": "application/json", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-httpx/0.27.0", 
+    "X-Amzn-Trace-Id": "Root=1-69db5dec-46585744541a26a248f9c0a2"
+  }, 
+  "json": {
+    "update": true
+  }, 
+  "origin": "103.230.68.62", 
+  "url": "https://httpbin.org/put"
+}
+</pre>
+</div></td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>DELETE 请求</td><td><code>DELETE</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">2243.6ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/delete</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:08 GMT",
+  "content-type": "application/json",
+  "content-length": "370",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-httpx/0.27.0", 
+    "X-Amzn-Trace-Id": "Root=1-69db5deb-51680b2062be51a86cb54df7"
+  }, 
+  "json": null, 
+  "origin": "103.230.68.62", 
+  "url": "https://httpbin.org/delete"
+}
+</pre>
+</div></td></tr>
+<tr class="group-row"><td colspan="7">📁 状态码验证 (2)</td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>404 预期失败</td><td><code>GET</code></td>
+  <td class="mono">404</td><td class="mono">404</td>
+  <td class="mono">1374.8ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/status/404</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:07 GMT",
+  "content-type": "text/html; charset=utf-8",
+  "content-length": "0",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre></pre>
+</div></td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>301 重定向</td><td><code>GET</code></td>
+  <td class="mono">301</td><td class="mono">301</td>
+  <td class="mono">301.3ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/status/301</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:08 GMT",
+  "content-length": "0",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "location": "/redirect/1",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre></pre>
+</div></td></tr>
+<tr class="group-row"><td colspan="7">📁 性能测试 (1)</td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>延迟 2s 响应</td><td><code>GET</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">2204.1ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/delay/2</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:10 GMT",
+  "content-type": "application/json",
+  "content-length": "354",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-httpx/0.27.0", 
+    "X-Amzn-Trace-Id": "Root=1-69db5dec-27f14597452e30d67a39ae39"
+  }, 
+  "origin": "103.230.68.62", 
+  "url": "https://httpbin.org/delay/2"
+}
+</pre>
+</div></td></tr>
+<tr class="group-row"><td colspan="7">📁 认证测试 (2)</td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>Bearer Token 认证</td><td><code>GET</code></td>
+  <td class="mono">200</td><td class="mono">200</td>
+  <td class="mono">396.9ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/bearer</code><br>
+  <b>请求 Headers:</b> <pre>{
+  "Authorization": "Bearer test-token-123"
+}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:08 GMT",
+  "content-type": "application/json",
+  "content-length": "58",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre>{
+  "authenticated": true, 
+  "token": "test-token-123"
+}
+</pre>
+</div></td></tr>
+<tr class="pass" onclick="toggleDetail(this)">
+  <td>✅</td><td>无Token应401</td><td><code>GET</code></td>
+  <td class="mono">401</td><td class="mono">401</td>
+  <td class="mono">1382.2ms</td><td class="note"></td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/bearer</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{
+  "date": "Sun, 12 Apr 2026 08:55:07 GMT",
+  "content-type": "text/html; charset=utf-8",
+  "content-length": "0",
+  "connection": "keep-alive",
+  "server": "gunicorn/19.9.0",
+  "www-authenticate": "Bearer",
+  "access-control-allow-origin": "*",
+  "access-control-allow-credentials": "true"
+}</pre>
+  <b>响应 Body:</b> <pre></pre>
+</div></td></tr>
+<tr class="group-row"><td colspan="7">📁 异常场景 (1)</td></tr>
+<tr class="error" onclick="toggleDetail(this)">
+  <td>⚠️</td><td>故意超时</td><td><code>GET</code></td>
+  <td class="mono">200</td><td class="mono">-</td>
+  <td class="mono">4092.5ms</td><td class="note">超时 (>3s)</td>
+</tr>
+<tr class="detail hidden"><td colspan="7"><div class="detail-box">
+  <b>URL:</b> <code>https://httpbin.org/delay/15</code><br>
+  <b>请求 Headers:</b> <pre>{}</pre>
+  
+  <b>响应 Headers:</b> <pre>{}</pre>
+  <b>响应 Body:</b> <pre></pre>
+</div></td></tr>
+
+</tbody>
+</table>
+
+<h2>❌ 失败详情</h2><div class='fail-list'><div class="fail-card">
+  <div class="fail-title">故意超时</div>
+  <div class="fail-meta"><code>GET https://httpbin.org/delay/15</code></div>
+  <div class="fail-reason">原因：超时 (>3s)</div>
+  <div class="fail-time">耗时：4092.5ms</div>
+</div>
+</div>
+
+<div class="footer">API Tester v1.0 | 生成于 2026-04-12 16:55:10</div>
+
+<script>
+function toggleDetail(row) {
+  const next = row.nextElementSibling;
+  if (next && next.classList.contains('detail')) {
+    next.classList.toggle('hidden');
+  }
+}
+</script>
+</body>
+</html>

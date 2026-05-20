@@ -1,0 +1,102 @@
+[
+  {
+    "name": "GET 200 基础",
+    "group": "基础验证",
+    "url": "https://httpbin.org/get",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "POST JSON",
+    "group": "基础验证",
+    "url": "https://httpbin.org/post",
+    "method": "POST",
+    "headers": {"Content-Type": "application/json"},
+    "body": {"key": "value", "num": 42},
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "PUT 请求",
+    "group": "基础验证",
+    "url": "https://httpbin.org/put",
+    "method": "PUT",
+    "headers": {"Content-Type": "application/json"},
+    "body": {"update": true},
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "DELETE 请求",
+    "group": "基础验证",
+    "url": "https://httpbin.org/delete",
+    "method": "DELETE",
+    "headers": {},
+    "body": null,
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "404 预期失败",
+    "group": "状态码验证",
+    "url": "https://httpbin.org/status/404",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 404,
+    "timeout": 10
+  },
+  {
+    "name": "301 重定向",
+    "group": "状态码验证",
+    "url": "https://httpbin.org/status/301",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 301,
+    "timeout": 10
+  },
+  {
+    "name": "延迟 2s 响应",
+    "group": "性能测试",
+    "url": "https://httpbin.org/delay/2",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "Bearer Token 认证",
+    "group": "认证测试",
+    "url": "https://httpbin.org/bearer",
+    "method": "GET",
+    "headers": {"Authorization": "Bearer test-token-123"},
+    "body": null,
+    "expect_status": 200,
+    "timeout": 10
+  },
+  {
+    "name": "无Token应401",
+    "group": "认证测试",
+    "url": "https://httpbin.org/bearer",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 401,
+    "timeout": 10
+  },
+  {
+    "name": "故意超时",
+    "group": "异常场景",
+    "url": "https://httpbin.org/delay/15",
+    "method": "GET",
+    "headers": {},
+    "body": null,
+    "expect_status": 200,
+    "timeout": 3
+  }
+]
